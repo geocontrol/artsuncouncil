@@ -33,8 +33,8 @@ BOOKLET_PDF = "/downloads/arts-uncouncil-introduction-2013.pdf"
 
 # Data explorers hosted elsewhere. Set each address once the explorer is live.
 # While an address is empty, the home page shows the card without a link and says the link is to follow.
-ACE_EXPLORER_URL = ""        # Arts Council England funding explorer
-GRADUATE_EXPLORER_URL = ""   # Graduate Shows Calendar: where art and design are taught
+ACE_EXPLORER_URL = "https://ace-funding-explorer.vercel.app/"   # Arts Council England funding explorer
+GRADUATE_EXPLORER_URL = "https://graduate-shows-calendar.vercel.app/"   # Graduate Shows Calendar: where art and design are taught
 
 # Report pages in reading order: (slug, source file, short nav label)
 REPORT = [
@@ -271,7 +271,7 @@ def build_home():
          "What funding exists in the UK in October 2026, who it leaves out, and five methods a local group could use to fund new work. Read it online or download the PDF.",
          "/report", "Read the report"),
         ("Data explorer", "Arts Council England funding",
-         "A map and table of the 1,023 organisations in the Investment Programme for 2023–26, its 2026–27 extension and the Transform programme. It shows which organisations continue to be funded, which are newly funded and which are no longer funded.",
+         "A map and table of the 989 organisations in the Investment Programme for 2023–26, its 2026–27 extension and the Transform programme. It shows which organisations continue to be funded, which are newly funded and which are no longer funded.",
          ACE_EXPLORER_URL, "Open the explorer"),
         ("Data explorer · early data", "Where art and design are taught",
          "198 UK institutions and 1,775 undergraduate courses in art, design, animation and games, fashion, architecture and photography. This is the first step towards an open calendar of graduate shows.",
