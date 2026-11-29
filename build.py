@@ -27,9 +27,14 @@ CONTACT_HTML = (
     'Get in touch through <a href="https://geekyoto.com">geekyoto.com</a>, '
     'or post with <b>#theartsuncouncil</b>.'
 )
-VERSION_NOTE = "Holding site, version 0.1, published 24 October 2026. Research checked 23–24 October 2026."
+VERSION_NOTE = "Site version 0.2, 29 November 2026. Report published 24 October 2026; research checked 23–24 October 2026."
 REPORT_PDF = "/downloads/arts-uncouncil-report-2026.pdf"
 BOOKLET_PDF = "/downloads/arts-uncouncil-introduction-2013.pdf"
+
+# Data explorers hosted elsewhere. Set each address once the explorer is live.
+# While an address is empty, the home page shows the card without a link and says the link is to follow.
+ACE_EXPLORER_URL = "https://ace-funding-explorer.vercel.app/"   # Arts Council England funding explorer
+GRADUATE_EXPLORER_URL = "https://graduate-shows-calendar.vercel.app/"   # Graduate Shows Calendar: where art and design are taught
 
 # Report pages in reading order: (slug, source file, short nav label)
 REPORT = [
@@ -140,7 +145,7 @@ def add_heading_ids(html):
     return re.sub(r"<h([23])>(.*?)</h\1>", rep, html)
 
 # ---- Page shell -------------------------------------------------------------
-NAV = [("/report", "Report"), ("/catalogue", "Catalogue"), ("/downloads", "Downloads"), ("/discuss", "Discuss")]
+NAV = [("/report", "Report"), ("/#explorers", "Explorers"), ("/catalogue", "Catalogue"), ("/downloads", "Downloads"), ("/discuss", "Discuss")]
 
 def page(title, body, current="", description="", wide=False):
     desc = description or ("Research and proposals for funding arts and cultural work outside the "
@@ -260,16 +265,41 @@ def build_home():
     ]
     cards = "".join(f'<div class="card"><h3><span class="n">{i+1}</span>{t}</h3><p>{d}</p></div>'
                     for i, (t, d) in enumerate(avenues))
+    # The three things this site leads to: (label, title, description, address, link text)
+    tools = [
+        ("Report", "Alternative arts funding",
+         "What funding exists in the UK in October 2026, who it leaves out, and five methods a local group could use to fund new work. Read it online or download the PDF.",
+         "/report", "Read the report"),
+        ("Data explorer", "Arts Council England funding",
+         "A map and table of the 989 organisations in the Investment Programme for 2023–26, its 2026–27 extension and the Transform programme. It shows which organisations continue to be funded, which are newly funded and which are no longer funded.",
+         ACE_EXPLORER_URL, "Open the explorer"),
+        ("Data explorer · early data", "Where art and design are taught",
+         "198 UK institutions and 1,775 undergraduate courses in art, design, animation and games, fashion, architecture and photography. This is the first step towards an open calendar of graduate shows.",
+         GRADUATE_EXPLORER_URL, "Open the explorer"),
+    ]
+    def tool_card(label, title, desc, href, go):
+        inner = f'<p class="label">{label}</p><h3>{title}</h3><p>{desc}</p>'
+        if href:
+            ext = ' class="tool ext"' if href.startswith("http") else ' class="tool"'
+            return f'<li><a{ext} href="{href}">{inner}<p class="go">{go} →</p></a></li>'
+        return f'<li><div class="tool pending">{inner}<p class="go">Link to follow</p></div></li>'
+    tool_cards = "".join(tool_card(*t) for t in tools)
     body = f'''
 <div class="hero">
-  <p class="kicker">Restarting a discussion from 2013</p>
+  <p class="kicker">Research and open data on arts funding</p>
   <h1>Other ways to fund the arts.</h1>
-  <p class="lede">The Arts UnCouncil began in 2013 as a short booklet asking how people could fund arts and cultural work themselves, as well as through public funding. This site restarts that discussion with new research: what funding exists in the UK in October 2026, who it leaves out, and five methods a local group could use to fund new work.</p>
+  <p class="lede">The Arts UnCouncil began in 2013 as a short booklet asking how people could fund arts and cultural work themselves, as well as through public funding. This site restarts that discussion. It holds new research on the question, and open data explorers that show where public arts money goes and where new artists and designers are trained.</p>
   <div class="ctas">
     <a class="cta" href="/report">Read the report</a>
-    <a class="cta ghost" href="{REPORT_PDF}">Download the PDF</a>
+    <a class="cta ghost" href="#explorers">See the data explorers</a>
   </div>
 </div>
+
+<section aria-labelledby="explorers">
+  <h2 class="sec" id="explorers">What is here</h2>
+  <ul class="tools">{tool_cards}</ul>
+  <p class="note narrow">The explorers use published open data and are separate sites. Each one states its sources and limits.</p>
+</section>
 
 <section aria-labelledby="why">
   <h2 class="sec" id="why">Why now</h2>
