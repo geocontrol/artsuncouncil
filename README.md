@@ -1,6 +1,6 @@
-# The Arts UnCouncil: holding site
+# The Arts UnCouncil: site
 
-A static site hosting the October 2026 report on alternative arts funding, the grants catalogue, a PDF of the report, and the original 2013 Bookleteer booklet.
+A static site. Its home page leads to the October 2026 report on alternative arts funding and to two data explorers hosted elsewhere. It also hosts the grants catalogue, a PDF of the report, and the original 2013 Bookleteer booklet.
 
 ## Deploy to Vercel
 
@@ -23,6 +23,7 @@ python3 tools/serve.py 8000   # preview at http://127.0.0.1:8000
 - `content/catalogue.md`: the grants catalogue.
 - Home, Discuss and Downloads pages are written in `build.py` (`build_home`, `build_discuss`, `build_downloads`).
 - Site settings (contact line, version note, site URL) are at the top of `build.py`.
+- The home page links to two data explorers hosted elsewhere. Set `ACE_EXPLORER_URL` and `GRADUATE_EXPLORER_URL` at the top of `build.py`, then rebuild. While an address is empty, its card shows "Link to follow" and has no link.
 - `static/`: stylesheet, fonts (Jost and Source Serif 4, SIL Open Font Licence), favicon, share image, downloads.
 - Commit `public/` after rebuilding: Vercel serves it as it is.
 

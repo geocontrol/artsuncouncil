@@ -83,6 +83,19 @@ h2.sec{font:600 .9rem/1.3 var(--disp);letter-spacing:.18em;text-transform:upperc
 .card p{margin:0;font-size:.94rem}
 .more{margin-top:1rem}
 
+/* home: report and explorer cards */
+.tools{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:.9rem}
+.tools li{margin:0;display:flex}
+.tool{display:flex;flex-direction:column;flex:1;background:var(--card);border:1px solid var(--edge);border-top:3px solid var(--accent);
+  border-radius:6px;padding:1.1rem 1.2rem 1rem;color:var(--ink);text-decoration:none}
+a.tool:hover{border-color:var(--accent);background:#FFFDFB}
+a.tool:hover .go{text-decoration:underline}
+.tool .label{margin:0 0 .5rem;color:var(--accent)}
+.tool h3{font-size:1.2rem;margin:0 0 .5rem}
+.tool p{margin:0;font-size:.97rem;max-width:38rem}
+.tool .go{margin-top:auto;padding-top:.8rem;color:var(--accent);font:600 .82rem/1.2 var(--disp);letter-spacing:.08em;text-transform:uppercase}
+.tool.pending{border-top-color:var(--rule)}
+.tool.pending .label,.tool.pending .go{color:var(--faint)}
 .start{list-style:none;margin:0;padding:0}
 .start li{margin:0;max-width:none}
 .start a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1.2rem;
