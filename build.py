@@ -35,6 +35,7 @@ BOOKLET_PDF = "/downloads/arts-uncouncil-introduction-2013.pdf"
 # While an address is empty, the home page shows the card without a link and says the link is to follow.
 ACE_EXPLORER_URL = "https://ace-funding-explorer.vercel.app/"   # Arts Council England funding explorer
 GRADUATE_EXPLORER_URL = "https://graduate-shows-calendar.vercel.app/"   # Graduate Shows Calendar: where art and design are taught
+GALLERIES_EXPLORER_URL = "https://galleries-directory.vercel.app/"   # Galleries Directory: galleries, with a second view of theatres and music venues
 
 # Report pages in reading order: (slug, source file, short nav label)
 REPORT = [
@@ -265,7 +266,7 @@ def build_home():
     ]
     cards = "".join(f'<div class="card"><h3><span class="n">{i+1}</span>{t}</h3><p>{d}</p></div>'
                     for i, (t, d) in enumerate(avenues))
-    # The three things this site leads to: (label, title, description, address, link text)
+    # The four things this site leads to: (label, title, description, address, link text)
     tools = [
         ("Report", "Alternative arts funding",
          "What funding exists in the UK in October 2026, who it leaves out, and five methods a local group could use to fund new work. Read it online or download the PDF.",
@@ -276,6 +277,9 @@ def build_home():
         ("Data explorer · early data", "Where art and design are taught",
          "198 UK institutions and 1,775 undergraduate courses in art, design, animation and games, fashion, architecture and photography. This is the first step towards an open calendar of graduate shows.",
          GRADUATE_EXPLORER_URL, "Open the explorer"),
+        ("Data explorer · early data", "Galleries, theatres and music venues",
+         "A map and table of 1,372 public and commercial galleries across the UK with evidence behind them, London in most detail. A second view lists theatres and music venues gathered from public sources and not yet verified.",
+         GALLERIES_EXPLORER_URL, "Open the explorer"),
     ]
     def tool_card(label, title, desc, href, go):
         inner = f'<p class="label">{label}</p><h3>{title}</h3><p>{desc}</p>'
