@@ -278,7 +278,7 @@ def build_home():
          "198 UK institutions and 1,775 undergraduate courses in art, design, animation and games, fashion, architecture and photography. This is the first step towards an open calendar of graduate shows.",
          GRADUATE_EXPLORER_URL, "Open the explorer"),
         ("Data explorer · early data", "Galleries, theatres and music venues",
-         "A map and table of 1,372 public and commercial galleries across the UK with evidence behind them, London in most detail. A second view lists theatres and music venues gathered from public sources and not yet verified.",
+         "A map and table of public and commercial galleries across the UK, showing those with evidence behind them, London in most detail. A second view lists theatres and music venues gathered from public sources and not yet verified.",
          GALLERIES_EXPLORER_URL, "Open the explorer"),
     ]
     def tool_card(label, title, desc, href, go):
